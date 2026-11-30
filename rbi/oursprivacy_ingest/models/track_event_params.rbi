@@ -507,6 +507,13 @@ module OursprivacyIngest
         sig { returns(T.nilable(String)) }
         attr_accessor :gbraid
 
+        # The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter.
+        # Advertisers add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs.
+        # Sent as `ref_id` on Growth Channel postbacks. Ex: gc_ref_abc123 Leading and
+        # trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :gc_ref_id
+
         # The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed
         # before validation.
         sig { returns(T.nilable(String)) }
@@ -558,6 +565,25 @@ module OursprivacyIngest
           )
         end
         attr_accessor :is_bot
+
+        # The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter
+        # under this name only when the link also carries `publisher_id`. Ex: 1001 Leading
+        # and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :katalys_offer_id
+
+        # The Katalys publisher (affiliate) ID, captured from the `publisher_id`
+        # landing-page parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002
+        # Leading and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :katalys_publisher_id
+
+        # The Katalys click (transaction) ID. The Web SDK stores the `transaction_id`
+        # landing-page parameter under this name only when the link also carries
+        # `publisher_id`, so another network's `transaction_id` is not captured. Ex:
+        # ka_tx_abc123 Leading and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :katalys_transaction_id
 
         # The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is
         # removed before validation.
@@ -640,6 +666,12 @@ module OursprivacyIngest
         # removed before validation.
         sig { returns(T.nilable(String)) }
         attr_accessor :referring_domain
+
+        # The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under
+        # this name. Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and
+        # trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :renshu_uid
 
         # The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is
         # removed before validation.
@@ -817,6 +849,7 @@ module OursprivacyIngest
             gad_campaignid: T.nilable(String),
             gad_source: T.nilable(String),
             gbraid: T.nilable(String),
+            gc_ref_id: T.nilable(String),
             gclid: T.nilable(String),
             graid: T.nilable(String),
             grclid: T.nilable(String),
@@ -829,6 +862,9 @@ module OursprivacyIngest
               T.nilable(
                 OursprivacyIngest::TrackEventParams::DefaultProperties::IsBot::Variants
               ),
+            katalys_offer_id: T.nilable(String),
+            katalys_publisher_id: T.nilable(String),
+            katalys_transaction_id: T.nilable(String),
             li_fat_id: T.nilable(String),
             msclkid: T.nilable(String),
             ndclid: T.nilable(String),
@@ -845,6 +881,7 @@ module OursprivacyIngest
             received_at: T.nilable(String),
             referrer: T.nilable(String),
             referring_domain: T.nilable(String),
+            renshu_uid: T.nilable(String),
             sacid: T.nilable(String),
             sccid: T.nilable(String),
             screen_height: T.nilable(Float),
@@ -1013,6 +1050,11 @@ module OursprivacyIngest
           # The Google Braid ID. Ex: gbraid123 Leading and trailing whitespace is removed
           # before validation.
           gbraid: nil,
+          # The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter.
+          # Advertisers add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs.
+          # Sent as `ref_id` on Growth Channel postbacks. Ex: gc_ref_abc123 Leading and
+          # trailing whitespace is removed before validation.
+          gc_ref_id: nil,
           # The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed
           # before validation.
           gclid: nil,
@@ -1041,6 +1083,19 @@ module OursprivacyIngest
           irclickid: nil,
           # Any JSON value: string, number, boolean, array, object, or null.
           is_bot: nil,
+          # The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter
+          # under this name only when the link also carries `publisher_id`. Ex: 1001 Leading
+          # and trailing whitespace is removed before validation.
+          katalys_offer_id: nil,
+          # The Katalys publisher (affiliate) ID, captured from the `publisher_id`
+          # landing-page parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002
+          # Leading and trailing whitespace is removed before validation.
+          katalys_publisher_id: nil,
+          # The Katalys click (transaction) ID. The Web SDK stores the `transaction_id`
+          # landing-page parameter under this name only when the link also carries
+          # `publisher_id`, so another network's `transaction_id` is not captured. Ex:
+          # ka_tx_abc123 Leading and trailing whitespace is removed before validation.
+          katalys_transaction_id: nil,
           # The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is
           # removed before validation.
           li_fat_id: nil,
@@ -1091,6 +1146,10 @@ module OursprivacyIngest
           # The referring domain of the current page Leading and trailing whitespace is
           # removed before validation.
           referring_domain: nil,
+          # The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under
+          # this name. Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and
+          # trailing whitespace is removed before validation.
+          renshu_uid: nil,
           # The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is
           # removed before validation.
           sacid: nil,
@@ -1217,6 +1276,7 @@ module OursprivacyIngest
               gad_campaignid: T.nilable(String),
               gad_source: T.nilable(String),
               gbraid: T.nilable(String),
+              gc_ref_id: T.nilable(String),
               gclid: T.nilable(String),
               graid: T.nilable(String),
               grclid: T.nilable(String),
@@ -1229,6 +1289,9 @@ module OursprivacyIngest
                 T.nilable(
                   OursprivacyIngest::TrackEventParams::DefaultProperties::IsBot::Variants
                 ),
+              katalys_offer_id: T.nilable(String),
+              katalys_publisher_id: T.nilable(String),
+              katalys_transaction_id: T.nilable(String),
               li_fat_id: T.nilable(String),
               msclkid: T.nilable(String),
               ndclid: T.nilable(String),
@@ -1245,6 +1308,7 @@ module OursprivacyIngest
               received_at: T.nilable(String),
               referrer: T.nilable(String),
               referring_domain: T.nilable(String),
+              renshu_uid: T.nilable(String),
               sacid: T.nilable(String),
               sccid: T.nilable(String),
               screen_height: T.nilable(Float),
@@ -1988,6 +2052,10 @@ module OursprivacyIngest
         sig { returns(T.nilable(String)) }
         attr_accessor :gbraid
 
+        # Leading and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :gc_ref_id
+
         sig { returns(T.nilable(String)) }
         attr_accessor :gclid
 
@@ -2028,6 +2096,18 @@ module OursprivacyIngest
         # Leading and trailing whitespace is removed before validation.
         sig { returns(T.nilable(String)) }
         attr_accessor :job_title
+
+        # Leading and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :katalys_offer_id
+
+        # Leading and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :katalys_publisher_id
+
+        # Leading and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :katalys_transaction_id
 
         # Non-string input is converted to text before validation; clients should send a
         # string. Leading and trailing whitespace is removed before validation.
@@ -2071,6 +2151,10 @@ module OursprivacyIngest
 
         sig { returns(T.nilable(String)) }
         attr_accessor :referring_domain
+
+        # Leading and trailing whitespace is removed before validation.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :renshu_uid
 
         # Leading and trailing whitespace is removed before validation.
         sig { returns(T.nilable(String)) }
@@ -2209,6 +2293,7 @@ module OursprivacyIngest
             first_name: T.nilable(String),
             gad_source: T.nilable(String),
             gbraid: T.nilable(String),
+            gc_ref_id: T.nilable(String),
             gclid: T.nilable(String),
             gender: T.nilable(String),
             graid: T.nilable(String),
@@ -2221,6 +2306,9 @@ module OursprivacyIngest
                 OursprivacyIngest::TrackEventParams::UserProperties::IsBot::Variants
               ),
             job_title: T.nilable(String),
+            katalys_offer_id: T.nilable(String),
+            katalys_publisher_id: T.nilable(String),
+            katalys_transaction_id: T.nilable(String),
             last_name: T.nilable(String),
             li_fat_id: T.nilable(String),
             msclkid: T.nilable(String),
@@ -2235,6 +2323,7 @@ module OursprivacyIngest
             rdt_cid: T.nilable(String),
             referrer: T.nilable(String),
             referring_domain: T.nilable(String),
+            renshu_uid: T.nilable(String),
             sacid: T.nilable(String),
             sccid: T.nilable(String),
             sid: T.nilable(String),
@@ -2320,6 +2409,8 @@ module OursprivacyIngest
           first_name: nil,
           gad_source: nil,
           gbraid: nil,
+          # Leading and trailing whitespace is removed before validation.
+          gc_ref_id: nil,
           gclid: nil,
           # Non-string input is converted to text before validation; clients should send a
           # string. Leading and trailing whitespace is removed before validation.
@@ -2337,6 +2428,12 @@ module OursprivacyIngest
           is_bot: nil,
           # Leading and trailing whitespace is removed before validation.
           job_title: nil,
+          # Leading and trailing whitespace is removed before validation.
+          katalys_offer_id: nil,
+          # Leading and trailing whitespace is removed before validation.
+          katalys_publisher_id: nil,
+          # Leading and trailing whitespace is removed before validation.
+          katalys_transaction_id: nil,
           # Non-string input is converted to text before validation; clients should send a
           # string. Leading and trailing whitespace is removed before validation.
           last_name: nil,
@@ -2352,6 +2449,8 @@ module OursprivacyIngest
           rdt_cid: nil,
           referrer: nil,
           referring_domain: nil,
+          # Leading and trailing whitespace is removed before validation.
+          renshu_uid: nil,
           # Leading and trailing whitespace is removed before validation.
           sacid: nil,
           sccid: nil,
@@ -2445,6 +2544,7 @@ module OursprivacyIngest
               first_name: T.nilable(String),
               gad_source: T.nilable(String),
               gbraid: T.nilable(String),
+              gc_ref_id: T.nilable(String),
               gclid: T.nilable(String),
               gender: T.nilable(String),
               graid: T.nilable(String),
@@ -2457,6 +2557,9 @@ module OursprivacyIngest
                   OursprivacyIngest::TrackEventParams::UserProperties::IsBot::Variants
                 ),
               job_title: T.nilable(String),
+              katalys_offer_id: T.nilable(String),
+              katalys_publisher_id: T.nilable(String),
+              katalys_transaction_id: T.nilable(String),
               last_name: T.nilable(String),
               li_fat_id: T.nilable(String),
               msclkid: T.nilable(String),
@@ -2471,6 +2574,7 @@ module OursprivacyIngest
               rdt_cid: T.nilable(String),
               referrer: T.nilable(String),
               referring_domain: T.nilable(String),
+              renshu_uid: T.nilable(String),
               sacid: T.nilable(String),
               sccid: T.nilable(String),
               sid: T.nilable(String),
