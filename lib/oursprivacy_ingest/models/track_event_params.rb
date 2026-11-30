@@ -467,6 +467,15 @@ module OursprivacyIngest
         #   @return [String, nil]
         optional :gbraid, String, nil?: true
 
+        # @!attribute gc_ref_id
+        #   The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter.
+        #   Advertisers add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs.
+        #   Sent as `ref_id` on Growth Channel postbacks. Ex: gc_ref_abc123 Leading and
+        #   trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :gc_ref_id, String, nil?: true
+
         # @!attribute gclid
         #   The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed
         #   before validation.
@@ -534,6 +543,31 @@ module OursprivacyIngest
                    OursprivacyIngest::TrackEventParams::DefaultProperties::IsBot
                  },
                  nil?: true
+
+        # @!attribute katalys_offer_id
+        #   The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter
+        #   under this name only when the link also carries `publisher_id`. Ex: 1001 Leading
+        #   and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :katalys_offer_id, String, nil?: true
+
+        # @!attribute katalys_publisher_id
+        #   The Katalys publisher (affiliate) ID, captured from the `publisher_id`
+        #   landing-page parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002
+        #   Leading and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :katalys_publisher_id, String, nil?: true
+
+        # @!attribute katalys_transaction_id
+        #   The Katalys click (transaction) ID. The Web SDK stores the `transaction_id`
+        #   landing-page parameter under this name only when the link also carries
+        #   `publisher_id`, so another network's `transaction_id` is not captured. Ex:
+        #   ka_tx_abc123 Leading and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :katalys_transaction_id, String, nil?: true
 
         # @!attribute li_fat_id
         #   The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is
@@ -648,6 +682,14 @@ module OursprivacyIngest
         #
         #   @return [String, nil]
         optional :referring_domain, String, nil?: true
+
+        # @!attribute renshu_uid
+        #   The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under
+        #   this name. Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and
+        #   trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :renshu_uid, String, nil?: true
 
         # @!attribute sacid
         #   The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is
@@ -832,7 +874,7 @@ module OursprivacyIngest
         #   @return [String, nil]
         optional :ylpcid, String, nil?: true
 
-        # @!method initialize(_ef_transaction_id: nil, active_duration: nil, ad_id: nil, ad_touch_ad_id: nil, ad_touch_adset_id: nil, ad_touch_campaign_id: nil, ad_touch_platform: nil, ad_touch_source: nil, adct: nil, admitad_uid: nil, adset_id: nil, affiliatly_v3: nil, alart: nil, aleid: nil, axwrt: nil, basis_cid: nil, beeswax_auction_id: nil, browser_language: nil, browser_name: nil, browser_version: nil, campaign_id: nil, clickid: nil, clid: nil, cpu_architecture: nil, current_url: nil, dclid: nil, device_model: nil, device_type: nil, device_vendor: nil, duration: nil, encoding: nil, engine_name: nil, engine_version: nil, epik: nil, fbc: nil, fbclid: nil, fbp: nil, fv: nil, gad_campaignid: nil, gad_source: nil, gbraid: nil, gclid: nil, graid: nil, grclid: nil, host: nil, iframe: nil, im_ref: nil, ip: nil, irclickid: nil, is_bot: nil, li_fat_id: nil, msclkid: nil, ndclid: nil, new_s: nil, ob_click_id: nil, oppref: nil, os_name: nil, os_version: nil, ours_ad: nil, page_hash: nil, pathname: nil, qclid: nil, rdt_cid: nil, received_at: nil, referrer: nil, referring_domain: nil, sacid: nil, sccid: nil, screen_height: nil, screen_width: nil, session_count: nil, sid: nil, sr: nil, title: nil, ttclid: nil, ttd_impression_id: nil, twclid: nil, uafvl: nil, user_agent: nil, utm_campaign: nil, utm_content: nil, utm_id: nil, utm_medium: nil, utm_name: nil, utm_source: nil, utm_term: nil, version: nil, viant_click_id: nil, viant_impression_id: nil, wbraid: nil, webview: nil, ylpcid: nil)
+        # @!method initialize(_ef_transaction_id: nil, active_duration: nil, ad_id: nil, ad_touch_ad_id: nil, ad_touch_adset_id: nil, ad_touch_campaign_id: nil, ad_touch_platform: nil, ad_touch_source: nil, adct: nil, admitad_uid: nil, adset_id: nil, affiliatly_v3: nil, alart: nil, aleid: nil, axwrt: nil, basis_cid: nil, beeswax_auction_id: nil, browser_language: nil, browser_name: nil, browser_version: nil, campaign_id: nil, clickid: nil, clid: nil, cpu_architecture: nil, current_url: nil, dclid: nil, device_model: nil, device_type: nil, device_vendor: nil, duration: nil, encoding: nil, engine_name: nil, engine_version: nil, epik: nil, fbc: nil, fbclid: nil, fbp: nil, fv: nil, gad_campaignid: nil, gad_source: nil, gbraid: nil, gc_ref_id: nil, gclid: nil, graid: nil, grclid: nil, host: nil, iframe: nil, im_ref: nil, ip: nil, irclickid: nil, is_bot: nil, katalys_offer_id: nil, katalys_publisher_id: nil, katalys_transaction_id: nil, li_fat_id: nil, msclkid: nil, ndclid: nil, new_s: nil, ob_click_id: nil, oppref: nil, os_name: nil, os_version: nil, ours_ad: nil, page_hash: nil, pathname: nil, qclid: nil, rdt_cid: nil, received_at: nil, referrer: nil, referring_domain: nil, renshu_uid: nil, sacid: nil, sccid: nil, screen_height: nil, screen_width: nil, session_count: nil, sid: nil, sr: nil, title: nil, ttclid: nil, ttd_impression_id: nil, twclid: nil, uafvl: nil, user_agent: nil, utm_campaign: nil, utm_content: nil, utm_id: nil, utm_medium: nil, utm_name: nil, utm_source: nil, utm_term: nil, version: nil, viant_click_id: nil, viant_impression_id: nil, wbraid: nil, webview: nil, ylpcid: nil)
         #   Some parameter documentations has been truncated, see
         #   {OursprivacyIngest::Models::TrackEventParams::DefaultProperties} for more
         #   details.
@@ -924,6 +966,8 @@ module OursprivacyIngest
         #
         #   @param gbraid [String, nil] The Google Braid ID. Ex: gbraid123 Leading and trailing whitespace is removed be
         #
+        #   @param gc_ref_id [String, nil] The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter. Adv
+        #
         #   @param gclid [String, nil] The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed bef
         #
         #   @param graid [String, nil] The Gravity attribution ID, captured from the `graid` URL parameter on the landi
@@ -941,6 +985,12 @@ module OursprivacyIngest
         #   @param irclickid [String, nil] The Impact Click ID. Ex: irclickid123 Leading and trailing whitespace is removed
         #
         #   @param is_bot [String, Float, Boolean, Array<Object>, Hash{Symbol=>Object}, nil] Any JSON value: string, number, boolean, array, object, or null.
+        #
+        #   @param katalys_offer_id [String, nil] The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter u
+        #
+        #   @param katalys_publisher_id [String, nil] The Katalys publisher (affiliate) ID, captured from the `publisher_id` landing-p
+        #
+        #   @param katalys_transaction_id [String, nil] The Katalys click (transaction) ID. The Web SDK stores the `transaction_id` land
         #
         #   @param li_fat_id [String, nil] The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is remov
         #
@@ -973,6 +1023,8 @@ module OursprivacyIngest
         #   @param referrer [String, nil] The referrer URL of the current page Leading and trailing whitespace is removed
         #
         #   @param referring_domain [String, nil] The referring domain of the current page Leading and trailing whitespace is remo
+        #
+        #   @param renshu_uid [String, nil] The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under t
         #
         #   @param sacid [String, nil] The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is remo
         #
@@ -1548,6 +1600,12 @@ module OursprivacyIngest
         #   @return [String, nil]
         optional :gbraid, String, nil?: true
 
+        # @!attribute gc_ref_id
+        #   Leading and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :gc_ref_id, String, nil?: true
+
         # @!attribute gclid
         #
         #   @return [String, nil]
@@ -1600,6 +1658,24 @@ module OursprivacyIngest
         #
         #   @return [String, nil]
         optional :job_title, String, nil?: true
+
+        # @!attribute katalys_offer_id
+        #   Leading and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :katalys_offer_id, String, nil?: true
+
+        # @!attribute katalys_publisher_id
+        #   Leading and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :katalys_publisher_id, String, nil?: true
+
+        # @!attribute katalys_transaction_id
+        #   Leading and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :katalys_transaction_id, String, nil?: true
 
         # @!attribute last_name
         #   Non-string input is converted to text before validation; clients should send a
@@ -1661,6 +1737,12 @@ module OursprivacyIngest
         #
         #   @return [String, nil]
         optional :referring_domain, String, nil?: true
+
+        # @!attribute renshu_uid
+        #   Leading and trailing whitespace is removed before validation.
+        #
+        #   @return [String, nil]
+        optional :renshu_uid, String, nil?: true
 
         # @!attribute sacid
         #   Leading and trailing whitespace is removed before validation.
@@ -1783,7 +1865,7 @@ module OursprivacyIngest
         #   @return [String, Float, Boolean, Array<Object>, Hash{Symbol=>Object}, nil]
         optional :zip, union: -> { OursprivacyIngest::TrackEventParams::UserProperties::Zip }, nil?: true
 
-        # @!method initialize(_ef_transaction_id: nil, ad_id: nil, adct: nil, admitad_uid: nil, adset_id: nil, affiliatly_v3: nil, alart: nil, aleid: nil, axwrt: nil, basis_cid: nil, beeswax_auction_id: nil, campaign_id: nil, city: nil, clickid: nil, clid: nil, company_name: nil, consent: nil, country: nil, custom_properties: nil, date_of_birth: nil, dclid: nil, email: nil, epik: nil, external_id: nil, fbc: nil, fbclid: nil, fbp: nil, first_name: nil, gad_source: nil, gbraid: nil, gclid: nil, gender: nil, graid: nil, grclid: nil, im_ref: nil, ip: nil, irclickid: nil, is_bot: nil, job_title: nil, last_name: nil, li_fat_id: nil, msclkid: nil, ndclid: nil, ob_click_id: nil, oppref: nil, phone_number: nil, qclid: nil, rdt_cid: nil, referrer: nil, referring_domain: nil, sacid: nil, sccid: nil, sid: nil, state: nil, ttclid: nil, ttd_impression_id: nil, twclid: nil, user_agent: nil, user_agent_full_list: nil, utm_campaign: nil, utm_content: nil, utm_medium: nil, utm_name: nil, utm_source: nil, utm_term: nil, viant_click_id: nil, viant_impression_id: nil, wbraid: nil, ylpcid: nil, zip: nil)
+        # @!method initialize(_ef_transaction_id: nil, ad_id: nil, adct: nil, admitad_uid: nil, adset_id: nil, affiliatly_v3: nil, alart: nil, aleid: nil, axwrt: nil, basis_cid: nil, beeswax_auction_id: nil, campaign_id: nil, city: nil, clickid: nil, clid: nil, company_name: nil, consent: nil, country: nil, custom_properties: nil, date_of_birth: nil, dclid: nil, email: nil, epik: nil, external_id: nil, fbc: nil, fbclid: nil, fbp: nil, first_name: nil, gad_source: nil, gbraid: nil, gc_ref_id: nil, gclid: nil, gender: nil, graid: nil, grclid: nil, im_ref: nil, ip: nil, irclickid: nil, is_bot: nil, job_title: nil, katalys_offer_id: nil, katalys_publisher_id: nil, katalys_transaction_id: nil, last_name: nil, li_fat_id: nil, msclkid: nil, ndclid: nil, ob_click_id: nil, oppref: nil, phone_number: nil, qclid: nil, rdt_cid: nil, referrer: nil, referring_domain: nil, renshu_uid: nil, sacid: nil, sccid: nil, sid: nil, state: nil, ttclid: nil, ttd_impression_id: nil, twclid: nil, user_agent: nil, user_agent_full_list: nil, utm_campaign: nil, utm_content: nil, utm_medium: nil, utm_name: nil, utm_source: nil, utm_term: nil, viant_click_id: nil, viant_impression_id: nil, wbraid: nil, ylpcid: nil, zip: nil)
         #   Some parameter documentations has been truncated, see
         #   {OursprivacyIngest::Models::TrackEventParams::UserProperties} for more details.
         #
@@ -1850,6 +1932,8 @@ module OursprivacyIngest
         #
         #   @param gbraid [String, nil]
         #
+        #   @param gc_ref_id [String, nil] Leading and trailing whitespace is removed before validation.
+        #
         #   @param gclid [String, nil]
         #
         #   @param gender [String, nil] Non-string input is converted to text before validation; clients should send a s
@@ -1867,6 +1951,12 @@ module OursprivacyIngest
         #   @param is_bot [String, Float, Boolean, Array<Object>, Hash{Symbol=>Object}, nil] Any JSON value: string, number, boolean, array, object, or null.
         #
         #   @param job_title [String, nil] Leading and trailing whitespace is removed before validation.
+        #
+        #   @param katalys_offer_id [String, nil] Leading and trailing whitespace is removed before validation.
+        #
+        #   @param katalys_publisher_id [String, nil] Leading and trailing whitespace is removed before validation.
+        #
+        #   @param katalys_transaction_id [String, nil] Leading and trailing whitespace is removed before validation.
         #
         #   @param last_name [String, nil] Non-string input is converted to text before validation; clients should send a s
         #
@@ -1889,6 +1979,8 @@ module OursprivacyIngest
         #   @param referrer [String, nil]
         #
         #   @param referring_domain [String, nil]
+        #
+        #   @param renshu_uid [String, nil] Leading and trailing whitespace is removed before validation.
         #
         #   @param sacid [String, nil] Leading and trailing whitespace is removed before validation.
         #

@@ -120,6 +120,7 @@ module OursprivacyIngest
           gad_campaignid: String?,
           gad_source: String?,
           gbraid: String?,
+          gc_ref_id: String?,
           gclid: String?,
           graid: String?,
           grclid: String?,
@@ -129,6 +130,9 @@ module OursprivacyIngest
           ip: String?,
           irclickid: String?,
           is_bot: OursprivacyIngest::Models::TrackEventParams::DefaultProperties::is_bot?,
+          katalys_offer_id: String?,
+          katalys_publisher_id: String?,
+          katalys_transaction_id: String?,
           li_fat_id: String?,
           msclkid: String?,
           ndclid: String?,
@@ -145,6 +149,7 @@ module OursprivacyIngest
           received_at: String?,
           referrer: String?,
           referring_domain: String?,
+          renshu_uid: String?,
           sacid: String?,
           sccid: String?,
           screen_height: Float?,
@@ -256,6 +261,8 @@ module OursprivacyIngest
 
         attr_accessor gbraid: String?
 
+        attr_accessor gc_ref_id: String?
+
         attr_accessor gclid: String?
 
         attr_accessor graid: String?
@@ -273,6 +280,12 @@ module OursprivacyIngest
         attr_accessor irclickid: String?
 
         attr_accessor is_bot: OursprivacyIngest::Models::TrackEventParams::DefaultProperties::is_bot?
+
+        attr_accessor katalys_offer_id: String?
+
+        attr_accessor katalys_publisher_id: String?
+
+        attr_accessor katalys_transaction_id: String?
 
         attr_accessor li_fat_id: String?
 
@@ -305,6 +318,8 @@ module OursprivacyIngest
         attr_accessor referrer: String?
 
         attr_accessor referring_domain: String?
+
+        attr_accessor renshu_uid: String?
 
         attr_accessor sacid: String?
 
@@ -400,6 +415,7 @@ module OursprivacyIngest
           ?gad_campaignid: String?,
           ?gad_source: String?,
           ?gbraid: String?,
+          ?gc_ref_id: String?,
           ?gclid: String?,
           ?graid: String?,
           ?grclid: String?,
@@ -409,6 +425,9 @@ module OursprivacyIngest
           ?ip: String?,
           ?irclickid: String?,
           ?is_bot: OursprivacyIngest::Models::TrackEventParams::DefaultProperties::is_bot?,
+          ?katalys_offer_id: String?,
+          ?katalys_publisher_id: String?,
+          ?katalys_transaction_id: String?,
           ?li_fat_id: String?,
           ?msclkid: String?,
           ?ndclid: String?,
@@ -425,6 +444,7 @@ module OursprivacyIngest
           ?received_at: String?,
           ?referrer: String?,
           ?referring_domain: String?,
+          ?renshu_uid: String?,
           ?sacid: String?,
           ?sccid: String?,
           ?screen_height: Float?,
@@ -495,6 +515,7 @@ module OursprivacyIngest
           gad_campaignid: String?,
           gad_source: String?,
           gbraid: String?,
+          gc_ref_id: String?,
           gclid: String?,
           graid: String?,
           grclid: String?,
@@ -504,6 +525,9 @@ module OursprivacyIngest
           ip: String?,
           irclickid: String?,
           is_bot: OursprivacyIngest::Models::TrackEventParams::DefaultProperties::is_bot?,
+          katalys_offer_id: String?,
+          katalys_publisher_id: String?,
+          katalys_transaction_id: String?,
           li_fat_id: String?,
           msclkid: String?,
           ndclid: String?,
@@ -520,6 +544,7 @@ module OursprivacyIngest
           received_at: String?,
           referrer: String?,
           referring_domain: String?,
+          renshu_uid: String?,
           sacid: String?,
           sccid: String?,
           screen_height: Float?,
@@ -753,6 +778,7 @@ module OursprivacyIngest
           first_name: String?,
           gad_source: String?,
           gbraid: String?,
+          gc_ref_id: String?,
           gclid: String?,
           gender: String?,
           graid: String?,
@@ -762,6 +788,9 @@ module OursprivacyIngest
           irclickid: String?,
           is_bot: OursprivacyIngest::Models::TrackEventParams::UserProperties::is_bot?,
           job_title: String?,
+          katalys_offer_id: String?,
+          katalys_publisher_id: String?,
+          katalys_transaction_id: String?,
           last_name: String?,
           li_fat_id: String?,
           msclkid: String?,
@@ -773,6 +802,7 @@ module OursprivacyIngest
           rdt_cid: String?,
           referrer: String?,
           referring_domain: String?,
+          renshu_uid: String?,
           sacid: String?,
           sccid: String?,
           sid: String?,
@@ -856,6 +886,8 @@ module OursprivacyIngest
 
         attr_accessor gbraid: String?
 
+        attr_accessor gc_ref_id: String?
+
         attr_accessor gclid: String?
 
         attr_accessor gender: String?
@@ -873,6 +905,12 @@ module OursprivacyIngest
         attr_accessor is_bot: OursprivacyIngest::Models::TrackEventParams::UserProperties::is_bot?
 
         attr_accessor job_title: String?
+
+        attr_accessor katalys_offer_id: String?
+
+        attr_accessor katalys_publisher_id: String?
+
+        attr_accessor katalys_transaction_id: String?
 
         attr_accessor last_name: String?
 
@@ -895,6 +933,8 @@ module OursprivacyIngest
         attr_accessor referrer: String?
 
         attr_accessor referring_domain: String?
+
+        attr_accessor renshu_uid: String?
 
         attr_accessor sacid: String?
 
@@ -967,6 +1007,7 @@ module OursprivacyIngest
           ?first_name: String?,
           ?gad_source: String?,
           ?gbraid: String?,
+          ?gc_ref_id: String?,
           ?gclid: String?,
           ?gender: String?,
           ?graid: String?,
@@ -976,6 +1017,9 @@ module OursprivacyIngest
           ?irclickid: String?,
           ?is_bot: OursprivacyIngest::Models::TrackEventParams::UserProperties::is_bot?,
           ?job_title: String?,
+          ?katalys_offer_id: String?,
+          ?katalys_publisher_id: String?,
+          ?katalys_transaction_id: String?,
           ?last_name: String?,
           ?li_fat_id: String?,
           ?msclkid: String?,
@@ -987,6 +1031,7 @@ module OursprivacyIngest
           ?rdt_cid: String?,
           ?referrer: String?,
           ?referring_domain: String?,
+          ?renshu_uid: String?,
           ?sacid: String?,
           ?sccid: String?,
           ?sid: String?,
@@ -1040,6 +1085,7 @@ module OursprivacyIngest
           first_name: String?,
           gad_source: String?,
           gbraid: String?,
+          gc_ref_id: String?,
           gclid: String?,
           gender: String?,
           graid: String?,
@@ -1049,6 +1095,9 @@ module OursprivacyIngest
           irclickid: String?,
           is_bot: OursprivacyIngest::Models::TrackEventParams::UserProperties::is_bot?,
           job_title: String?,
+          katalys_offer_id: String?,
+          katalys_publisher_id: String?,
+          katalys_transaction_id: String?,
           last_name: String?,
           li_fat_id: String?,
           msclkid: String?,
@@ -1060,6 +1109,7 @@ module OursprivacyIngest
           rdt_cid: String?,
           referrer: String?,
           referring_domain: String?,
+          renshu_uid: String?,
           sacid: String?,
           sccid: String?,
           sid: String?,
