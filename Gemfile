@@ -5,19 +5,19 @@ source "https://rubygems.org"
 gemspec
 
 group :development do
+  gem "prettier_print"
   gem "rake"
   gem "rbs"
   gem "rubocop"
   gem "sorbet"
   gem "steep"
   gem "syntax_tree"
-  gem "syntax_tree-rbs", github: "ruby-syntax-tree/syntax_tree-rbs", branch: "main"
   gem "tapioca"
 end
 
 group :development, :test do
   gem "async"
-  gem "minitest"
+  gem "minitest", "~> 6.0"
   gem "minitest-focus"
   gem "minitest-hooks"
   gem "minitest-proveit"
