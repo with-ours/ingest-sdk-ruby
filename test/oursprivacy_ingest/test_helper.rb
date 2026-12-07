@@ -53,9 +53,9 @@ class OursprivacyIngest::Test::SingletonClient < OursprivacyIngest::Client
 end
 
 module Minitest::Serial
-  def test_order = :random
+  def run_order = :random
 
-  def run_one_method(...) = Minitest::Runnable.run_one_method(...)
+  def run(...) = Minitest::Runnable.run(...)
 end
 
 class Minitest::Test
