@@ -2,7 +2,6 @@
 
 require "etc"
 require "pathname"
-require "securerandom"
 require "shellwords"
 
 require "minitest/test_task"
@@ -87,44 +86,8 @@ end
 desc("Format `*.rbs`")
 multitask(:"format:rbs") do
   files = filtered["rbs", %w[./sig]]
-  inplace = /darwin|bsd/ =~ RUBY_PLATFORM ? ["-i", ""] : %w[-i]
-  uuid = SecureRandom.uuid
-
-  # `syntax_tree` has trouble with `rbs`'s class & module aliases
-
-  sed_bin = /darwin/ =~ RUBY_PLATFORM ? "/usr/bin/sed" : "sed"
-  sed = xargs + [sed_bin, "-E", *inplace, "-e"]
-  # annotate unprocessable aliases with a unique comment
-  pre = sed + ["s/(class|module) ([^ ]+) = (.+$)/# \\1 #{uuid}\\n\\2: \\3/", "--"]
-  fmt = xargs + %w[stree write --plugin=rbs --]
-  # remove the unique comment and unprocessable aliases to type aliases
-  subst = <<~SED
-    s/# (class|module) #{uuid}/\\1/
-    t l1
-    b
-
-    : l1
-    N
-    s/\\n *([^:]+): (.+)$/ \\1 = \\2/
-  SED
-  # for each line:
-  #   1. try transform the unique comment into `class | module`, if successful, branch to label `l1`.
-  #   2. at label `l1`, join previously annotated line with `class | module` information.
-  pst = sed + [subst, "--"]
-
-  success = false
-
-  # transform class aliases to type aliases, which syntax tree has no trouble with
-  sh("#{files.shelljoin} | #{norm_lines} | #{pre.shelljoin}")
-  # run syntax tree to format `*.rbs` files
-  sh(ruby_opt, "#{files.shelljoin} | #{norm_lines} | #{fmt.shelljoin}") do
-    success = _1
-  end
-  # transform type aliases back to class aliases
-  sh("#{files.shelljoin} | #{norm_lines} | #{pst.shelljoin}")
-
-  # always run post-processing to remove comment marker
-  fail unless success
+  fmt = xargs + [Gem.ruby, "scripts/utils/rbs_format.rb", "--"]
+  sh(ruby_opt, "#{files.shelljoin} | #{norm_lines} | #{fmt.shelljoin}")
 end
 
 desc("Format everything")
