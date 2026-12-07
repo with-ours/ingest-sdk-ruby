@@ -520,7 +520,13 @@ class OursprivacyIngest::Test::UnionTest < Minitest::Test
     union = U0.new(String, Float, OursprivacyIngest::Internal::Type::Boolean)
     [nil, [], {}].each do |input|
       state = OursprivacyIngest::Internal::Type::Converter.new_coerce_state
-      assert_same(input, OursprivacyIngest::Internal::Type::Converter.coerce(union, input, state: state))
+      result = OursprivacyIngest::Internal::Type::Converter.coerce(union, input, state: state)
+      # Minitest 6 rejects assert_same with an expected nil.
+      if input.nil?
+        assert_nil(result)
+      else
+        assert_same(input, result)
+      end
       assert_instance_of(ArgumentError, state[:error])
       assert_equal({yes: 0, no: 1, maybe: 0}, state[:exactness])
     end
