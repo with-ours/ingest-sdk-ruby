@@ -94,7 +94,7 @@ jobs:
           echo "commit=$RELEASE_COMMIT" >> "$GITHUB_OUTPUT"
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           bundler: none
           bundler-cache: false
@@ -149,7 +149,7 @@ jobs:
           ref: ${{ needs.build.outputs.commit }}
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           bundler: none
           bundler-cache: false
@@ -169,7 +169,7 @@ jobs:
           echo "$GEM_SHA256  $GEM_FILE" | sha256sum --check --strict
 
       - name: Configure RubyGems credentials
-        uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a # v2.1.0
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
 
       # Skips the push when RubyGems.org already serves this exact file, so the job can be re-run.
       - name: Publish to RubyGems.org

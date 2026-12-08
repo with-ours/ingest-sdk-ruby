@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    oursprivacy-ingest (2.7.0)
+    oursprivacy-ingest (2.8.0)
       cgi
       connection_pool
 
