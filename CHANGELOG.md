@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.0 (2026-12-07)
+
+Full Changelog: [v2.7.0...v2.8.0](https://github.com/with-ours/ingest-sdk-ruby/compare/v2.7.0...v2.8.0)
+
+### Features
+
+* **api:** API update.
 ## 2.7.0 (2026-11-30)
 
 Full Changelog: [v2.6.0...v2.7.0](https://github.com/with-ours/ingest-sdk-ruby/compare/v2.6.0...v2.7.0)
