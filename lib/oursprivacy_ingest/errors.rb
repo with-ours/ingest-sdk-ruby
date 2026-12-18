@@ -180,13 +180,16 @@ module OursprivacyIngest
       # @param response [nil]
       # @param message [String, nil]
       def initialize(url:, status:, headers:, body:, request:, response:, message: nil)
-        message ||= OursprivacyIngest::Internal::Util.redact_sensitive(
-          {
-            url: url.to_s,
-            status: status,
-            body: body
-          }
-        )
+        message =
+          if message.nil?
+            {
+              url: OursprivacyIngest::Internal::Redact.url(url.to_s),
+              status: status,
+              body: OursprivacyIngest::Internal::Redact.body(body)
+            }
+          else
+            OursprivacyIngest::Internal::Redact.value(message)
+          end
         super(
           url: url,
           status: status,
@@ -194,7 +197,7 @@ module OursprivacyIngest
           body: body,
           request: request,
           response: response,
-          message: message&.to_s
+          message: message.to_s
         )
       end
     end

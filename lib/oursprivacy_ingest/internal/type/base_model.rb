@@ -517,13 +517,13 @@ module OursprivacyIngest
         # @api public
         #
         # @return [String]
-        def to_s = OursprivacyIngest::Internal::Util.redact_sensitive(deep_to_h).to_s
+        def to_s = OursprivacyIngest::Internal::Redact.value(deep_to_h).to_s
 
         # @api private
         #
         # @return [String]
         def inspect
-          converted = OursprivacyIngest::Internal::Util.redact_sensitive(
+          converted = OursprivacyIngest::Internal::Redact.value(
             self.class.recursively_to_h(
               self,
               convert: true
