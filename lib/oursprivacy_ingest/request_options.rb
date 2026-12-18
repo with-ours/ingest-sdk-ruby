@@ -21,7 +21,7 @@ module OursprivacyIngest
           end
         end
       else
-        raise ArgumentError.new("Request `opts` must be a Hash or RequestOptions, got #{opts.inspect}")
+        raise ArgumentError.new("Request `opts` must be a Hash or RequestOptions, got #{OursprivacyIngest::Internal::Redact.value(opts).inspect}")
       end
     end
 

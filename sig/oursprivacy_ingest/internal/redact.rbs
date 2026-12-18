@@ -1,0 +1,113 @@
+module OursprivacyIngest
+  module Internal
+    module Redact
+      PLACEHOLDER: String
+
+      SENSITIVE_FIELDS: ::Array[String]
+
+      SENSITIVE_HEADERS: ::Array[String]
+
+      MAX_STRING_DEPTH: Integer
+
+      MAX_VALUE_DEPTH: Integer
+
+      MAX_VALUE_SCANS: Integer
+
+      NAME: Regexp
+
+      NOT_NAME: Regexp
+
+      NOT_BRACKET: Regexp
+
+      NOT_BACKSLASH: Regexp
+
+      NOT_BLANK: Regexp
+
+      NOT_SPACE: Regexp
+
+      NOT_SEPARATOR: Regexp
+
+      JSON_VALUE_STOP: Regexp
+
+      JSON_NESTED_STOP: Regexp
+
+      WORD_STOP: Regexp
+
+      LINE_STOP: Regexp
+
+      INVALID_ESCAPE: Regexp
+
+      def self?.value: (
+        top input,
+        ?depth: Integer,
+        ?copies: ::Hash[top, top]
+      ) -> top
+
+      def self?.body: (top input) -> top
+
+      def self?.text: (String input, ?depth: Integer) -> String
+
+      def self?.url: (String input) -> String
+
+      def self?.normalize: (String name) -> String
+
+      def self?.sensitive_header?: (String name) -> bool
+
+      def self?.sensitive?: (String name) -> bool
+
+      def self?.may_hold_secret?: (String text) -> bool
+
+      def self?.redact_bytes: (String text, depth: Integer) -> String
+
+      def self?.json?: (String text) -> bool
+
+      def self?.parse_json: (String text) -> top
+
+      def self?.skip: (String text, Regexp stop, Integer start) -> Integer
+
+      def self?.count_backslashes: (
+        String text,
+        Integer start,
+        Integer stop
+      ) -> Integer
+
+      def self?.closing_quote: (String text, Integer start) -> Integer?
+
+      def self?.json_value_end: (String text, Integer start) -> Integer
+
+      def self?.quoted_value_end: (
+        String text,
+        Integer start,
+        quote: String,
+        depth: Integer
+      ) -> Integer
+
+      def self?.redact_fields: (String text) -> String
+
+      def self?.sensitive_key?: (String key) -> bool
+
+      def self?.redact_strings: (String json, depth: Integer) -> String
+
+      def self?.redact_pairs: (String text) -> String
+
+      def self?.pair_value_start: (String text, Integer index) -> Integer?
+
+      def self?.sensitive_escaped?: (String name) -> bool
+
+      def self?.starts_line?: (String text, Integer index) -> bool
+
+      def self?.pair_value: (
+        String text,
+        Integer start,
+        line: bool,
+        ends: ::Hash[Symbol, Integer]
+      ) -> ::Array[Integer]
+
+      def self?.skip_auth_scheme: (String text, Integer start) -> Integer
+
+      def self?.sensitive_param?: (String key, String value) -> bool
+
+      def self?.decode_param: (String text) -> String
+    end
+  end
+end
