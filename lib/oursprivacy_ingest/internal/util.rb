@@ -157,7 +157,7 @@ module OursprivacyIngest
           in Hash | nil => coerced
             coerced
           else
-            message = "Expected a #{Hash} or #{OursprivacyIngest::Internal::Type::BaseModel}, got #{input.inspect}"
+            message = "Expected a #{Hash} or #{OursprivacyIngest::Internal::Type::BaseModel}, got #{OursprivacyIngest::Internal::Redact.value(input).inspect}"
             raise ArgumentError.new(message)
           end
         end
@@ -233,45 +233,6 @@ module OursprivacyIngest
             pick.call(data)
           else
             blk&.call
-          end
-        end
-      end
-
-      # @type [Array<String>]
-      #
-      # Names whose values never reach string representations, ignoring case,
-      # underscores and hyphens.
-      SENSITIVE_NAMES =
-        %w[
-          accesstoken
-          apikey
-          authorization
-          clientsecret
-          cookie
-          password
-          refreshtoken
-          setcookie
-          token
-          xapikey
-        ].freeze
-
-      class << self
-        # @api private
-        #
-        # @param input [Object]
-        #
-        # @return [Object]
-        def redact_sensitive(input)
-          case input
-          in Hash
-            input.to_h do |key, value|
-              name = key.to_s.downcase.delete("_-")
-              [key, SENSITIVE_NAMES.include?(name) ? "***" : redact_sensitive(value)]
-            end
-          in Array
-            input.map { redact_sensitive(_1) }
-          else
-            input
           end
         end
       end
