@@ -177,7 +177,7 @@ module OursprivacyIngest
           case alternatives.sort_by!(&:first)
           in []
             exactness[:no] += 1
-            state[:error] = ArgumentError.new("no matching variant for #{value.inspect}")
+            state[:error] = ArgumentError.new("no matching variant for #{OursprivacyIngest::Internal::Redact.value(value).inspect}")
             value
           in [[_, exact, coerced, error], *]
             exact.each { exactness[_1] += _2 }

@@ -32,6 +32,7 @@ require "connection_pool"
 
 # Package files.
 require_relative "oursprivacy_ingest/version"
+require_relative "oursprivacy_ingest/internal/redact"
 require_relative "oursprivacy_ingest/internal/util"
 require_relative "oursprivacy_ingest/internal/type/converter"
 require_relative "oursprivacy_ingest/internal/type/unknown"
